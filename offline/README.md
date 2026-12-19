@@ -293,12 +293,38 @@ built once from the same GGUF:
 ```bat
 set GGUF1=D:\models\Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S\Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
 .venv\Scripts\python.exe tools\iq_pack.py --gguf %GGUF1% --out C:\maya\data\packs\qwen-iq3_s --compat-bf16
-.venv\Scripts\python.exe tools\mtp_from_gguf.py --gguf %GGUF1% --out C:\maya\data\packs\qwen-iq3_s\mtp
 ```
 
-`iq_pack.py` takes about half a minute and writes about 1.5 GB (`dense.bin`, `index.txt`, `native_experts.txt`,
-`tokenizer\`).  `mtp_from_gguf.py` builds the drafting (MTP) head from the NextN block shipped inside the GSQ-RCO
-GGUF, so drafting needs no second download.
+`iq_pack.py` takes under a minute and writes about 1.5 GB (`dense.bin`, `index.txt`, `native_experts.txt`,
+`tokenizer\`).
+
+**The drafting (MTP) head.**  The GSQ-RCO GGUF carries no NextN block (`tools\mtp_from_gguf.py` only works for GGUFs
+that do, and refuses this one), so the head is built from the 31 `mtp.*` tensors of Qwen's BF16 checkpoint.
+
+1. On the connected machine, fetch only those tensors (about 2.9 GB of HTTP range reads out of the 360 GB
+   checkpoint).  Use a Python **outside** Maya's guarded `.venv`; the script needs only the standard library:
+
+   ```bat
+   py -3.13 tools\mtp_fetch.py inventory --out mtp-src
+   py -3.13 tools\mtp_fetch.py fetch --out mtp-src
+   ```
+
+   `mtp-src\mtp-manifest.json` records each tensor's source shard, byte range and SHA-256.  Byte ranges cannot be
+   checked against the shards' published hashes, so keep the manifest with the files and compare it when you fetch
+   again.  The script reads Qwen's `main` branch (Qwen replaced the MTP weights on 2026-12-07).
+
+2. On the offline PC, pack the head and write the engine's runtime files:
+
+   ```bat
+   .venv\Scripts\python.exe tools\mtp_pack.py --src <path-to>\mtp-src --experts q2_0 --out C:\maya\data\mtp-q2_0.gguf
+   .venv\Scripts\python.exe tools\mtp_rt.py --gguf C:\maya\data\mtp-q2_0.gguf --out C:\maya\data\packs\qwen-iq3_s\mtp
+   ```
+
+   `mtp_pack.py` takes a few minutes; `mtp_rt.py` a few seconds.  The runtime folder holds `experts.bin`,
+   `dense.bin` and `dense.txt`, about 0.8 GB.
+
+If Strata is installed on the same PC, its runtime folder (`Strata-data\mtp\rt`) has the same format and can be
+copied to `<pack>\mtp` instead; built from the same tensors, the two are byte-for-byte identical.
 
 Optional:
 
