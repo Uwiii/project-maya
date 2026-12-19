@@ -1,0 +1,45 @@
+{
+ "exe": "C:\\maya\\project-maya\\build-hip\\maya-nemochonk.exe",
+ "backend": "hip",
+ "gpu": [0],
+ "args": [
+  "--serve",
+  "--backend", "hip",
+  "--model", "D:\\models\\NemoChonk-Nano-95B-A7B-Preview-GGUF\\NemoChonk-Nano-95B-A7B-Preview-MXFP4_MOE-00001-of-00002.gguf",
+  "--max-context", "262144",
+  "--kv", "auto",
+  "--reserve-gb", "3.0",
+  "--drafting", "auto"
+ ],
+ "cwd": "C:\\maya\\project-maya",
+ "tokenizer": "C:\\maya\\data\\nemochonk\\tokenizer",
+ "chat_template": "C:\\maya\\data\\nemochonk\\tokenizer\\chat_template.jinja",
+ "model_name": "nemochonk-nano-95b",
+ "port": 8080,
+ "host": "127.0.0.1",
+ "api_key": "change-me",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "min_p": 0.005
+ },
+ "reasoning_effort": "high",
+ "lib_dirs": [
+  "C:\\rocm-sdk\\bin"
+ ],
+ "env": {
+  "MAYA_NO_OPEN": "1",
+  "MAYA_UPDATE_CHECK": "0",
+  "MAYA_VRAM_RESERVE_SETUP_MB": "3072"
+ },
+ "log": "C:\\maya\\project-maya\\maya-nemochonk-mxfp4-hip.log",
+ "installer": {
+  "family": "nemochonk",
+  "quant": "local",
+  "mtp": "builtin",
+  "drafting": "auto",
+  "models_dir": "C:\\maya\\data",
+  "model_dir": "D:\\models\\NemoChonk-Nano-95B-A7B-Preview-GGUF",
+  "written": "by hand: a llama.cpp-layout GGUF (MXFP4 experts, MTP inside), text only"
+ }
+}

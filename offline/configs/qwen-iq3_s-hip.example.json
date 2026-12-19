@@ -1,0 +1,56 @@
+{
+ "exe": "C:\\maya\\project-maya\\build-hip\\maya.exe",
+ "args": [
+  "--pack", "C:\\maya\\data\\packs\\qwen-iq3_s",
+  "--native", "D:\\models\\Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S\\Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+  "--ple-gguf", "D:\\models\\Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S\\Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
+  "--expert-cache", "auto",
+  "--prefill", "auto",
+  "--spec", "4",
+  "--mtp", "C:\\maya\\data\\packs\\qwen-iq3_s\\mtp",
+  "--max-context", "262144",
+  "--kv", "int8",
+  "--kv-resident", "32768",
+  "--pcie-frac", "0.55",
+  "--spec-min-p", "0.70",
+  "--adapt-every", "1",
+  "--adapt-swaps", "160",
+  "--pool-workers", "4",
+  "--ple-io", "direct"
+ ],
+ "cwd": "C:\\maya\\project-maya",
+ "tokenizer": "C:\\maya\\data\\packs\\qwen-iq3_s\\tokenizer",
+ "backend": "hip",
+ "model_name": "qwen3.8-flash-next-iq3_s",
+ "gpu": [0],
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0
+ },
+ "reasoning_effort": "high",
+ "thinking_budget": 0,
+ "lib_dirs": [
+  "C:\\rocm-sdk\\bin"
+ ],
+ "port": 8080,
+ "host": "127.0.0.1",
+ "api_key": "change-me",
+ "env": {
+  "MAYA_HIPBLASLT_TUNING": "C:\\maya\\project-maya\\tools\\hip\\gfx1201-hipblaslt-100500.txt",
+  "MAYA_NO_OPEN": "1",
+  "MAYA_EXPERT_HEADROOM_GB": "16",
+  "MAYA_UPDATE_CHECK": "0"
+ },
+ "log": "C:\\maya\\project-maya\\maya-qwen-iq3_s-hip.log",
+ "installer": {
+  "family": "qwen",
+  "quant": "Qwen3.8-Flash-Next-ISTA-IQ3_S",
+  "qwen_quant": "ista-iq3_s",
+  "thinking_budget_set": true,
+  "models_dir": "C:\\maya\\data",
+  "model_dir": "D:\\models\\Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S",
+  "written": "by hand: ISTA-DASLab GSQ-RCO IQ3_S GGUF, text only (add \"--vision\" and a \"vision\" block for pictures)"
+ }
+}
